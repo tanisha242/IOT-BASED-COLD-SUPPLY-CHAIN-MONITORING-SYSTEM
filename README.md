@@ -1,70 +1,398 @@
-# Getting Started with Create React App
+# IoT-Based Cold Supply Chain Monitoring System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A real-time IoT-based monitoring system designed to track and maintain the environmental conditions of temperature-sensitive medicines such as vaccines, insulin, blood plasma, and other biopharmaceutical products.
 
-## Available Scripts
+The system continuously monitors **temperature and humidity**, stores sensor data in the cloud, provides a real-time monitoring dashboard, predicts future temperature conditions using machine learning, and provides alerts when temperature conditions move outside the safe range.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+*  Real-time temperature monitoring
+*  Real-time humidity monitoring
+*  Live monitoring dashboard
+*  Cloud-based sensor data storage using MongoDB
+*  Machine Learning-based temperature prediction
+*  Up to 30-minute temperature forecasting
+*  Temperature risk detection
+*  RFID-based access control
+*  Maintenance management for storage boxes
+*  AI-powered assistant for monitoring and maintenance queries
+*  Voice input using Web Speech API
+*  English, Hindi, and Hinglish assistant support
+*  Real-time communication between IoT devices and backend
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+##  System Architecture
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```text
+                 ┌──────────────────┐
+                 │   Cold Storage   │
+                 │      Box         │
+                 └────────┬─────────┘
+                          │
+                          ▼
+                    ┌───────────┐
+                    │  DHT22    │
+                    │  Sensor   │
+                    └─────┬─────┘
+                          │
+                          ▼
+                    ┌───────────┐
+                    │   ESP32   │
+                    └─────┬─────┘
+                          │
+                    Sensor Data
+                          │
+                          ▼
+                ┌───────────────────┐
+                │ Node.js + Express │
+                │     Backend       │
+                └───────┬───────────┘
+                        │
+          ┌─────────────┼──────────────┐
+          ▼             ▼              ▼
+   ┌────────────┐ ┌────────────┐ ┌──────────────┐
+   │  MongoDB   │ │  React     │ │ Python ML    │
+   │   Cloud    │ │ Dashboard  │ │ Prediction   │
+   └────────────┘ └────────────┘ └──────┬───────┘
+                                        │
+                                        ▼
+                                30-Min Forecast
+                                        │
+                                        ▼
+                                  Risk Detection
+```
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🌡️ Monitoring
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The system monitors the environmental conditions inside cold-storage boxes.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The recommended temperature range for the monitored medicines is:
 
-### `npm run eject`
+```text
+Safe Temperature Range
+        2°C ───────────── 8°C
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+If the temperature is predicted to move outside this range, the system identifies the condition as a potential risk.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🔌 IoT Data Flow
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The sensor pipeline works as follows:
 
-## Learn More
+```text
+DHT22
+  ↓
+ESP32
+  ↓
+Network
+  ↓
+Node.js / Express
+  ↓
+MongoDB Cloud
+  ↓
+React Dashboard
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The ESP32 collects sensor readings and sends the data to the backend. The backend processes the incoming data and stores the readings in MongoDB for historical monitoring and analysis.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## 🤖 Machine Learning Prediction
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The project includes a machine-learning component for predicting future temperature conditions.
 
-### Analyzing the Bundle Size
+### Model
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+A **Random Forest Regressor** is used for temperature prediction.
 
-### Making a Progressive Web App
+### Input Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+The prediction model uses:
 
-### Advanced Configuration
+* `time_index`
+* `humidity`
+* `temperature`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Output
 
-### Deployment
+The model predicts future temperature values.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+The system generates predictions at **5-minute intervals for up to 30 minutes**.
 
-### `npm run build` fails to minify
+```text
+Current Sensor Data
+       ↓
+Temperature
+Humidity
+Time Index
+       ↓
+Random Forest Model
+       ↓
+Future Temperature
+       ↓
+30-Minute Forecast
+       ↓
+Risk Detection
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Risk Detection
+
+A temperature prediction is considered risky when:
+
+```text
+Predicted Temperature > 8°C
+OR
+Predicted Temperature < 2°C
+```
+
+---
+
+## 📊 Dashboard
+
+The React-based dashboard provides real-time visibility into the cold-storage environment.
+
+The dashboard can display:
+
+* Current temperature
+* Humidity
+* Historical sensor readings
+* Temperature predictions
+* Risk status
+* Storage box information
+* Maintenance information
+
+---
+
+## 🛠️ Maintenance Management
+
+The system includes a maintenance module for managing cold-storage boxes.
+
+Maintenance information includes:
+
+* Device ID
+* Manufacturing date
+* Activation date
+* Warranty information
+* Services completed
+* Services remaining
+* Last service date
+* Next service date
+* Maintenance cost
+* Technician information
+* Remarks
+
+The maintenance module supports different access levels, with QC/Admin users able to manage maintenance records while operators can view the information.
+
+---
+
+## 🔐 RFID Access Control
+
+RFID-based access control is included to help monitor access to storage boxes.
+
+The system can associate access events with the corresponding storage box and support monitoring of unauthorized or unexpected access.
+
+---
+
+## 🤖 AI Assistant
+
+The system includes an AI assistant powered by **Google Gemini**.
+
+The assistant can answer questions using relevant information collected from the system.
+
+### Architecture
+
+```text
+User
+ ↓
+React AI Assistant
+ ↓
+Node.js / Express
+ ↓
+Context Builder
+ ↓
+MongoDB + Prediction Data
+ ↓
+Gemini
+ ↓
+Streaming Response
+ ↓
+React UI
+```
+
+The backend builds relevant context from sources such as:
+
+* Sensor readings
+* Temperature history
+* Storage box information
+* Medicine information
+* Maintenance records
+* ML prediction results
+
+The context is then provided to the Gemini model to generate a response.
+
+---
+
+## 🎙️ Voice Assistant
+
+The frontend uses the **Web Speech API** to support voice input.
+
+```text
+User speaks
+    ↓
+Web Speech API
+    ↓
+Speech → Text
+    ↓
+AI Assistant
+    ↓
+Gemini
+    ↓
+Response
+```
+
+The assistant is designed to support:
+
+* English
+* Hindi
+* Hinglish
+
+---
+
+## 🧰 Technology Stack
+
+### Frontend
+
+* React.js
+* React Router
+* CSS3
+* Chart.js / Recharts
+
+### Backend
+
+* Node.js
+* Express.js
+* REST APIs
+* Server-Sent Events (SSE)
+
+### Database
+
+* MongoDB
+* Mongoose
+* MongoDB Cloud
+
+### IoT Hardware
+
+* ESP32
+* DHT22
+* RFID
+* GPS
+
+### Machine Learning
+
+* Python 3
+* Pandas
+* NumPy
+* Scikit-learn
+* Random Forest Regressor
+
+### AI
+
+* Google Gemini
+* `@google/genai`
+* Web Speech API
+
+---
+
+## 📁 Project Structure
+
+```text
+coldchain-dashboard/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── ...
+│   │
+│   └── package.json
+│
+├── models/
+│   └── Maintenance.js
+│
+├── routes/
+│   └── ...
+│
+├── temperature_prediction.py
+├── training_dataset.csv
+├── synthetic_sensor_data.csv
+├── server.js
+├── package.json
+├── .env
+└── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone the repository
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd coldchain-dashboard
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+If the frontend is maintained separately:
+
+```bash
+cd frontend
+npm install
+```
+
+---
+
+## 🔑 Environment Variables
+
+Create a `.env` file in the backend directory.
+
+Example:
+
+```env
+MONGODB_URI=<your_mongodb_connection_string>
+GEMINI_API_KEY=<your_gemini_api_key>
+PORT=5000
+```
+
+> Never commit API keys, database credentials, or other secrets to GitHub.
+
+---
+
+## ▶️ Running the Application
+
+### Start the backend
+
+```bash
+node server.js
+```
+
+or during development:
+
+```bash
+npx nodemon server.js
+```
+
+###
