@@ -2,158 +2,221 @@ import React, { useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import "./AIAssistant.css";
 
-// =====================================================
-// SVG ICONS
-// =====================================================
+const NivraLogo = ({ small = false, size }) => {
+  const dim = size || (small ? 24 : 48);
+  return (
+    <svg
+      className={`nivra-logo-svg ${small ? "nivra-logo-small" : ""}`}
+      width={dim}
+      height={dim}
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="nivraRibbonGrad1" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#173B5D" />
+          <stop offset="60%" stopColor="#286FA8" />
+          <stop offset="100%" stopColor="#6FA8D6" />
+        </linearGradient>
+        <linearGradient id="nivraRibbonGrad2" x1="50" y1="12" x2="16" y2="52" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#6FA8D6" />
+          <stop offset="75%" stopColor="#C8A96B" />
+        </linearGradient>
+      </defs>
 
-const NivraOrb = ({ small = false }) => (
-  <span className={`nivra-orb ${small ? "nivra-orb-small" : ""}`}>
-    <span className="nivra-orb-core"></span>
-    <span className="nivra-orb-shine"></span>
-  </span>
-);
+      {/* Abstract Ribbon Flowing N */}
+      <path
+        d="M 16 48 C 16 32, 18 18, 22 14 C 26 10, 30 14, 32 18 L 41 42 C 43 46, 46 48, 49 43 V 18"
+        stroke="url(#nivraRibbonGrad1)"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Harmonizing interior ribbon curve creating depth */}
+      <path
+        d="M 21 15 C 28 20, 36 31, 43 42"
+        stroke="url(#nivraRibbonGrad2)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        opacity="0.9"
+      />
+
+      {/* Modern tech nodes */}
+      <circle cx="16" cy="48" r="2.5" fill="#173B5D" />
+      <circle cx="49" cy="18" r="2.5" fill="#6FA8D6" />
+      <circle cx="32" cy="18" r="1.8" fill="#C8A96B" />
+    </svg>
+  );
+};
 
 const MicIcon = () => (
   <svg
-    className="nivra-mic-svg"
-    viewBox="0 0 48 48"
+    viewBox="0 0 24 24"
+    width="26"
+    height="26"
     fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="nivra-mic-svg"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <rect
-      x="17"
-      y="5"
-      width="14"
-      height="25"
-      rx="7"
-      stroke="currentColor"
-      strokeWidth="2.8"
-    />
-
-    <path
-      d="M11 23C11 31.2843 17.7157 38 26 38C34.2843 38 41 31.2843 41 23"
-      stroke="currentColor"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-    />
-
-    <path
-      d="M26 38V44"
-      stroke="currentColor"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-    />
-
-    <path
-      d="M20 44H32"
-      stroke="currentColor"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-    />
+    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
+    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+    <line x1="12" y1="19" x2="12" y2="22" />
+    <line x1="8" y1="22" x2="16" y2="22" />
   </svg>
 );
 
 const ThermometerIcon = () => (
-  <svg viewBox="0 0 24 24" className="nivra-action-icon">
-    <path
-      d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0Z"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-    <path
-      d="M12 17v-6"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="nivra-action-icon"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
   </svg>
 );
 
 const AlertIcon = () => (
-  <svg viewBox="0 0 24 24" className="nivra-action-icon">
-    <path
-      d="M10.3 4.6 2.8 17.2A1.8 1.8 0 0 0 4.35 20h15.3a1.8 1.8 0 0 0 1.55-2.8L13.7 4.6a2 2 0 0 0-3.4 0Z"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M12 9v4"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-    <circle cx="12" cy="16.5" r="0.9" fill="currentColor" />
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="nivra-action-icon"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
   </svg>
 );
 
 const BoxIcon = () => (
-  <svg viewBox="0 0 24 24" className="nivra-action-icon">
-    <path
-      d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    />
-    <path
-      d="m4.5 7.5 7.5 4 7.5-4M12 11.5V21"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    />
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="nivra-action-icon"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+    <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+    <line x1="12" y1="22.08" x2="12" y2="12" />
   </svg>
 );
 
 const MaintenanceIcon = () => (
-  <svg viewBox="0 0 24 24" className="nivra-action-icon">
-    <path
-      d="M14.7 6.1a4.1 4.1 0 0 0-5.2 5.2L4.1 16.7a2.1 2.1 0 1 0 3 3l5.4-5.4a4.1 4.1 0 0 0 5.2-5.2l-2.8 2.8-2.8-2.8 2.6-3Z"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinejoin="round"
-    />
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="nivra-action-icon"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
   </svg>
 );
 
 const SendIcon = () => (
-  <svg viewBox="0 0 24 24" className="nivra-send-icon">
-    <path
-      d="M21 3 10 14"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-    <path
-      d="m21 3-7 18-4-7-7-4 18-7Z"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    />
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="nivra-send-icon"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <line x1="4" y1="12" x2="20" y2="12" />
+    <polyline points="14 6 20 12 14 18" />
   </svg>
 );
 
 const GlobeIcon = () => (
-  <svg viewBox="0 0 24 24" className="nivra-globe-icon">
-    <circle
-      cx="12"
-      cy="12"
-      r="9"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    />
-    <path
-      d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21M12 3c-2.5 2.5-3.5 5.5-3.5 9S9.5 18.5 12 21"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-    />
+  <svg
+    viewBox="0 0 24 24"
+    width="18"
+    height="18"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="nivra-globe-icon"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <circle cx="12" cy="12" r="9" />
+    <line x1="3.6" y1="9" x2="20.4" y2="9" />
+    <line x1="3.6" y1="15" x2="20.4" y2="15" />
+    <path d="M11.5 3a17 17 0 0 0 0 18" />
+    <path d="M12.5 3a17 17 0 0 1 0 18" />
+  </svg>
+);
+
+const CloseIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="nivra-close-icon"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const WaveformIcon = ({ size = 14 }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="nivra-waveform-icon"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <line x1="6" y1="8" x2="6" y2="16" />
+    <line x1="12" y1="4" x2="12" y2="20" />
+    <line x1="18" y1="9" x2="18" y2="15" />
   </svg>
 );
 
@@ -172,6 +235,7 @@ export default function AIAssistant() {
   const [loading, setLoading] = useState(false);
 
   const recognitionRef = useRef(null);
+  const abortControllerRef = useRef(null);
 
   const userRole = localStorage.getItem("userRole");
 
@@ -303,15 +367,30 @@ export default function AIAssistant() {
       stopListening();
     }
 
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+
     setOpen(false);
   };
 
   const handleQuickAction = (text) => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+
     setTranscript(text);
     setAnswer("");
   };
 
   const clearTranscript = () => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+
     setTranscript("");
     setAnswer("");
   };
@@ -321,13 +400,18 @@ export default function AIAssistant() {
       stopListening();
     }
 
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+
     setLanguage(event.target.value);
     setTranscript("");
     setAnswer("");
   };
 
   // =====================================================
-  // SEND TO GEMINI
+  // SEND TO GEMINI (SSE STREAMING)
   // =====================================================
 
   const sendMessage = async () => {
@@ -335,12 +419,19 @@ export default function AIAssistant() {
       return;
     }
 
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     try {
       setLoading(true);
       setAnswer("");
 
       const response = await fetch(
-        "http://localhost:5000/api/assistant/chat",
+        "http://localhost:5000/api/assistant/stream",
         {
           method: "POST",
           headers: {
@@ -350,26 +441,81 @@ export default function AIAssistant() {
             message: transcript.trim(),
             role: userRole,
           }),
+          signal: controller.signal,
         }
       );
 
-      const data = await response.json();
-
       if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
         throw new Error(
-          data.message || "Failed to get AI response"
+          errorData.message || "Failed to get AI response"
         );
       }
 
-      setAnswer(data.answer);
-    } catch (error) {
-      console.error("Assistant error:", error);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
 
-      setAnswer(
-        "Sorry, I could not connect to Nivra right now."
+      while (true) {
+        const { value, done } = await reader.read();
+
+        if (done) {
+          break;
+        }
+
+        buffer += decoder.decode(value, { stream: true });
+
+        const parts = buffer.split("\n\n");
+        buffer = parts.pop() || "";
+
+        for (const part of parts) {
+          const line = part.trim();
+          if (!line) continue;
+
+          if (line.startsWith("data:")) {
+            const jsonStr = line.substring(5).trim();
+            if (!jsonStr) continue;
+
+            try {
+              const eventData = JSON.parse(jsonStr);
+
+              if (eventData.type === "chunk" && eventData.text) {
+                setAnswer((prev) => prev + eventData.text);
+              } else if (eventData.type === "done") {
+                setLoading(false);
+              } else if (eventData.type === "error") {
+                setAnswer(
+                  (prev) =>
+                    prev ||
+                    eventData.message ||
+                    "Sorry, I could not connect to Nivra right now."
+                );
+                setLoading(false);
+              }
+            } catch (jsonErr) {
+              console.error("Error parsing SSE event:", jsonErr, jsonStr);
+            }
+          }
+        }
+      }
+    } catch (error) {
+      if (error.name === "AbortError") {
+        console.log("Stream request aborted by user.");
+        return;
+      }
+
+      console.error("Assistant streaming error:", error);
+
+      setAnswer((prev) =>
+        prev
+          ? prev + "\n[Connection interrupted]"
+          : "Sorry, I could not connect to Nivra right now."
       );
     } finally {
       setLoading(false);
+      if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null;
+      }
     }
   };
 
@@ -380,7 +526,7 @@ export default function AIAssistant() {
   return (
     <>
       {/* =================================================
-          FLOATING Nivra BUTTON
+          FLOATING NIVRA BUTTON
       ================================================= */}
 
       {!open && (
@@ -391,7 +537,7 @@ export default function AIAssistant() {
           aria-label="Open Nivra"
         >
           <span className="ai-copilot-floating-orb">
-            <NivraOrb small />
+            <NivraLogo small size={24} />
           </span>
 
           <span className="ai-copilot-floating-content">
@@ -424,9 +570,22 @@ export default function AIAssistant() {
       {open && (
         <section className="ai-copilot-panel">
 
-          {/* Ambient glow */}
-          <div className="ai-copilot-panel-glow"></div>
-          <div className="ai-copilot-wave"></div>
+          {/* Minimal background flow lines */}
+          <div className="nivra-flow-bg">
+            <svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M-50 150 C 150 80, 400 280, 850 120"
+                stroke="#EAF3F9"
+                strokeWidth="2"
+                strokeDasharray="6 6"
+              />
+              <path
+                d="M-100 450 C 250 520, 500 320, 900 480"
+                stroke="rgba(111, 168, 214, 0.15)"
+                strokeWidth="2.5"
+              />
+            </svg>
+          </div>
 
           {/* =================================================
               HEADER
@@ -437,7 +596,7 @@ export default function AIAssistant() {
             <div className="ai-copilot-header-left">
 
               <div className="ai-copilot-logo">
-                <NivraOrb />
+                <NivraLogo size={40} />
               </div>
 
               <div className="ai-copilot-header-info">
@@ -473,8 +632,7 @@ export default function AIAssistant() {
               type="button"
               aria-label="Close Nivra"
             >
-              <span></span>
-              <span></span>
+              <CloseIcon />
             </button>
 
           </div>
@@ -492,20 +650,21 @@ export default function AIAssistant() {
             <div className="ai-copilot-welcome">
 
               <div className="ai-copilot-welcome-orb">
-                <NivraOrb small />
+                <NivraLogo size={64} />
               </div>
 
               <div className="ai-copilot-welcome-text">
 
-                <h3>
-                  Hi, I'm Nivra
+                <h3 className="nivra-calligraphic-name">
+                  Nivra
                 </h3>
 
-                <p>
-                  Your AI assistant for cold-chain
-                  operations. Ask about sensors,
-                  boxes, alerts, inventory or
-                  maintenance.
+                <div className="nivra-brand-tagline">
+                  Cold Chain Intelligence
+                </div>
+
+                <p className="nivra-welcome-desc">
+                  Intelligence for every cold-chain decision.
                 </p>
 
               </div>
@@ -533,8 +692,13 @@ export default function AIAssistant() {
                   }
                   type="button"
                 >
-                  <ThermometerIcon />
-                  <span>Current temperature</span>
+                  <div className="ai-copilot-chip-icon">
+                    <ThermometerIcon />
+                  </div>
+                  <div className="ai-copilot-chip-text">
+                    <span className="ai-copilot-chip-title">Current temperature</span>
+                    <span className="ai-copilot-chip-subtitle">Check the latest reading</span>
+                  </div>
                 </button>
 
                 <button
@@ -546,8 +710,13 @@ export default function AIAssistant() {
                   }
                   type="button"
                 >
-                  <AlertIcon />
-                  <span>Active alerts</span>
+                  <div className="ai-copilot-chip-icon">
+                    <AlertIcon />
+                  </div>
+                  <div className="ai-copilot-chip-text">
+                    <span className="ai-copilot-chip-title">Active alerts</span>
+                    <span className="ai-copilot-chip-subtitle">View temperature alerts</span>
+                  </div>
                 </button>
 
                 <button
@@ -559,8 +728,13 @@ export default function AIAssistant() {
                   }
                   type="button"
                 >
-                  <BoxIcon />
-                  <span>Check a box</span>
+                  <div className="ai-copilot-chip-icon">
+                    <BoxIcon />
+                  </div>
+                  <div className="ai-copilot-chip-text">
+                    <span className="ai-copilot-chip-title">Box status</span>
+                    <span className="ai-copilot-chip-subtitle">Check monitored boxes</span>
+                  </div>
                 </button>
 
                 <button
@@ -572,8 +746,13 @@ export default function AIAssistant() {
                   }
                   type="button"
                 >
-                  <MaintenanceIcon />
-                  <span>Maintenance</span>
+                  <div className="ai-copilot-chip-icon">
+                    <MaintenanceIcon />
+                  </div>
+                  <div className="ai-copilot-chip-text">
+                    <span className="ai-copilot-chip-title">Maintenance</span>
+                    <span className="ai-copilot-chip-subtitle">Service information</span>
+                  </div>
                 </button>
 
               </div>
@@ -585,11 +764,10 @@ export default function AIAssistant() {
             ================================================= */}
 
             <div
-              className={`ai-copilot-voice-section ${
-                listening
-                  ? "ai-copilot-voice-listening"
-                  : ""
-              }`}
+              className={`ai-copilot-voice-section ${listening
+                ? "ai-copilot-voice-listening"
+                : ""
+                }`}
             >
 
               <div className="ai-copilot-voice-orbit">
@@ -599,11 +777,10 @@ export default function AIAssistant() {
                 <span className="ai-copilot-orbit orbit-three"></span>
 
                 <button
-                  className={`ai-copilot-mic-button ${
-                    listening
-                      ? "ai-copilot-mic-listening"
-                      : ""
-                  }`}
+                  className={`ai-copilot-mic-button ${listening
+                    ? "ai-copilot-mic-listening"
+                    : ""
+                    }`}
                   onClick={handleMicClick}
                   type="button"
                   aria-label={
@@ -612,8 +789,6 @@ export default function AIAssistant() {
                       : "Start voice input"
                   }
                 >
-
-                  <span className="ai-copilot-mic-glow"></span>
 
                   <span className="ai-copilot-mic-icon-wrapper">
                     <MicIcon />
@@ -656,8 +831,8 @@ export default function AIAssistant() {
               <div className="ai-copilot-transcript-header">
 
                 <div className="ai-copilot-transcript-label">
-                  <span className="ai-copilot-transcript-live-dot"></span>
-                  Voice input
+                  <WaveformIcon size={14} />
+                  <span>Voice input</span>
                 </div>
 
                 {transcript && (
@@ -673,20 +848,19 @@ export default function AIAssistant() {
               </div>
 
               <div
-                className={`ai-copilot-transcript ${
-                  transcript
-                    ? "ai-copilot-transcript-active"
-                    : ""
-                }`}
+                className={`ai-copilot-transcript ${transcript
+                  ? "ai-copilot-transcript-active"
+                  : ""
+                  }`}
               >
 
                 <span className="ai-copilot-transcript-orb">
-                  <NivraOrb small />
+                  <NivraLogo small size={18} />
                 </span>
 
                 <span className="ai-copilot-transcript-text">
                   {transcript ||
-                    "Tell me what you need..."}
+                    "Ask Nivra anything about your cold-chain operations..."}
                 </span>
 
               </div>
@@ -708,11 +882,11 @@ export default function AIAssistant() {
                 {loading ? (
                   <>
                     <span className="ai-copilot-spinner"></span>
-                    Nivra is thinking
+                    <span>Nivra is thinking</span>
                   </>
                 ) : (
                   <>
-                    Ask Nivra
+                    <span>Ask Nivra</span>
                     <SendIcon />
                   </>
                 )}
@@ -730,7 +904,7 @@ export default function AIAssistant() {
                 <div className="ai-copilot-answer-header">
 
                   <div className="ai-copilot-answer-orb">
-                    <NivraOrb small />
+                    <NivraLogo small size={24} />
                   </div>
 
                   <div>
@@ -802,11 +976,10 @@ export default function AIAssistant() {
               <div className="ai-copilot-language-info">
                 {language === "hinglish"
                   ? "Hinglish uses Indian English speech recognition."
-                  : `Speaking in ${
-                      language === "hi-IN"
-                        ? "Hindi"
-                        : "English"
-                    }.`}
+                  : `Speaking in ${language === "hi-IN"
+                    ? "Hindi"
+                    : "English"
+                  }.`}
               </div>
 
             </div>
@@ -820,20 +993,15 @@ export default function AIAssistant() {
           <div className="ai-copilot-footer">
 
             <span className="ai-copilot-footer-item">
-              <span className="ai-copilot-footer-wave">
-                <i></i>
-                <i></i>
-                <i></i>
-                <i></i>
-              </span>
-              Voice-first intelligence
+              <WaveformIcon size={14} />
+              <span>Voice-first intelligence</span>
             </span>
 
             <span className="ai-copilot-footer-divider"></span>
 
             <span className="ai-copilot-footer-item">
               <span className="ai-copilot-footer-orb">
-                <NivraOrb small />
+                <NivraLogo small size={18} />
               </span>
             </span>
 

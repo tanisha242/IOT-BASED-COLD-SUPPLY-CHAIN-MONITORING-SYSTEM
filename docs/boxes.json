@@ -1,0 +1,137 @@
+[
+{
+  "deviceId": "BOX-LKO-01",
+  "boxName": "Vaccine Freezer #1",
+  "location": "Lucknow Depot",
+  "storageType": "Refrigerated",
+  "minTemp": 2,
+  "maxTemp": 8,
+  "capacity": "50L",
+  "medicines": [
+    "Hepatitis B Vaccine",
+    "Rabies Vaccine",
+    "Influenza Vaccine"
+  ]
+},
+{
+  "deviceId": "BOX-DEL-02",
+  "boxName": "Central Vaccine Storage",
+  "location": "Delhi Medical Hub",
+  "storageType": "Refrigerated",
+  "minTemp": 2,
+  "maxTemp": 8,
+  "capacity": "60L",
+  "medicines": [
+    "Insulin",
+    "Human Growth Hormone",
+    "Oxytocin Injection"
+  ]
+},
+{
+  "deviceId": "BOX-MUM-03",
+  "boxName": "Mumbai Pharma Freezer",
+  "location": "Mumbai Distribution Center",
+  "storageType": "Refrigerated",
+  "minTemp": 2,
+  "maxTemp": 8,
+  "capacity": "55L",
+  "medicines": [
+    "BCG Vaccine",
+    "Polio Vaccine",
+    "Tetanus Toxoid Vaccine"
+  ]
+},
+{
+  "deviceId": "BOX-BLR-04",
+  "boxName": "Bangalore Cold Storage",
+  "location": "Bangalore Pharma Hub",
+  "storageType": "Refrigerated",
+  "minTemp": 2,
+  "maxTemp": 8,
+  "capacity": "50L",
+  "medicines": [
+    "MMR Vaccine",
+    "Rotavirus Vaccine",
+    "Varicella Vaccine"
+  ]
+},
+{
+  "deviceId": "BOX-HYD-05",
+  "boxName": "Hyderabad Biotech Storage",
+  "location": "Hyderabad Vaccine Center",
+  "storageType": "Refrigerated",
+  "minTemp": 2,
+  "maxTemp": 8,
+  "capacity": "60L",
+  "medicines": [
+    "HPV Vaccine",
+    "Measles Vaccine",
+    "Meningococcal Vaccine"
+  ]
+},
+{
+  "deviceId": "BOX-PUNE-06",
+  "boxName": "Pune Biomedical Box",
+  "location": "Pune Medical Facility",
+  "storageType": "Refrigerated",
+  "minTemp": 2,
+  "maxTemp": 8,
+  "capacity": "45L",
+  "medicines": [
+    "Interferon Injection",
+    "Albumin Injection",
+    "Antivenom Serum"
+  ]
+},
+{
+  "deviceId": "BOX-CHD-07",
+  "boxName": "Chandigarh Mobile Storage",
+  "location": "Chandigarh Medical Depot",
+  "storageType": "Refrigerated",
+  "minTemp": 2,
+  "maxTemp": 8,
+  "capacity": "40L",
+  "medicines": [
+    "Diphtheria Antitoxin",
+    "Amoxicillin Suspension"
+  ]
+},
+{
+  "deviceId": "BOX-GOA-08",
+  "boxName": "Goa Airport Cold Unit",
+  "location": "Goa Airport Medical Supply",
+  "storageType": "Room Temperature",
+  "minTemp": 15,
+  "maxTemp": 25,
+  "capacity": "50L",
+  "medicines": [
+    "Adrenaline Injection",
+    "Ceftriaxone Injection"
+  ]
+},
+{
+  "deviceId": "BOX-NGP-09",
+  "boxName": "Nagpur Pharma Hub",
+  "location": "Nagpur Distribution Center",
+  "storageType": "Refrigerated",
+  "minTemp": 2,
+  "maxTemp": 8,
+  "capacity": "55L",
+  "medicines": [
+    "Influenza Vaccine",
+    "Rabies Vaccine"
+  ]
+},
+{
+  "deviceId": "BOX-RPR-10",
+  "boxName": "Raipur Medical Container",
+  "location": "Raipur Healthcare Storage",
+  "storageType": "Ultra Cold",
+  "minTemp": -80,
+  "maxTemp": -60,
+  "capacity": "50L",
+  "medicines": [
+    "COVID-19 mRNA Vaccine"
+  ]
+}
+]
